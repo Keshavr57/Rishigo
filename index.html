@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RishiGO - Reimbursement Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="auth-container">
+            <!-- Left Side - Illustration -->
+            <div class="auth-left">
+                <div class="auth-tagline">
+                    <h2>Chill</h2>
+                    <h2>Your Money</h2>
+                    <h2>will Be Credited</h2>
+                    <h2>soon.....</h2>
+                </div>
+                <div class="auth-illustration">
+                    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background blob -->
+                        <ellipse cx="250" cy="380" rx="220" ry="80" fill="#FFE5E5" opacity="0.6"/>
+                        
+                        <!-- Shadow under chair -->
+                        <ellipse cx="250" cy="420" rx="180" ry="30" fill="#000" opacity="0.1"/>
+                        
+                        <!-- Chair legs -->
+                        <line x1="150" y1="380" x2="130" y2="430" stroke="#8B7355" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="350" y1="380" x2="370" y2="430" stroke="#8B7355" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="180" y1="380" x2="160" y2="430" stroke="#8B7355" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="320" y1="380" x2="340" y2="430" stroke="#8B7355" stroke-width="6" stroke-linecap="round"/>
+                        
+                        <!-- Chair seat -->
+                        <ellipse cx="250" cy="320" rx="100" ry="40" fill="#F4A460"/>
+                        <path d="M 150 320 Q 150 340 170 350 L 330 350 Q 350 340 350 320" fill="#E89850"/>
+                        
+                        <!-- Chair back -->
+                        <path d="M 160 320 Q 160 240 180 200 Q 200 180 250 180 Q 300 180 320 200 Q 340 240 340 320" 
+                              fill="#F4A460" stroke="#E89850" stroke-width="3"/>
+                        
+                        <!-- Person - Legs -->
+                        <rect x="200" y="320" width="35" height="90" rx="8" fill="#5B8DB8"/>
+                        <rect x="265" y="320" width="35" height="90" rx="8" fill="#5B8DB8"/>
+                        
+                        <!-- Person - Shoes -->
+                        <ellipse cx="217" cy="415" rx="25" ry="12" fill="#E76F51"/>
+                        <ellipse cx="282" cy="415" rx="25" ry="12" fill="#E76F51"/>
+                        
+                        <!-- Person - Body/Torso -->
+                        <rect x="180" y="220" width="140" height="110" rx="15" fill="#FFFFFF"/>
+                        
+                        <!-- Person - Left Arm (stretched back) -->
+                        <path d="M 180 250 Q 100 230 60 270 Q 50 280 55 290" 
+                              fill="#E76F51" stroke="#D4896B" stroke-width="2"/>
+                        <circle cx="55" cy="290" r="18" fill="#D4896B"/>
+                        
+                        <!-- Person - Right Arm (stretched back) -->
+                        <path d="M 320 250 Q 400 230 440 270 Q 450 280 445 290" 
+                              fill="#E76F51" stroke="#D4896B" stroke-width="2"/>
+                        <circle cx="445" cy="290" r="18" fill="#D4896B"/>
+                        
+                        <!-- Person - Neck -->
+                        <rect x="230" y="180" width="40" height="40" fill="#D4896B"/>
+                        
+                        <!-- Person - Head -->
+                        <circle cx="250" cy="160" r="45" fill="#D4896B"/>
+                        
+                        <!-- Person - Hair -->
+                        <path d="M 205 150 Q 210 115 250 110 Q 290 115 295 150 Q 300 165 295 175 Q 290 180 250 180 Q 210 180 205 175 Q 200 165 205 150" 
+                              fill="#6B4423"/>
+                        <circle cx="230" cy="130" r="15" fill="#6B4423"/>
+                        <circle cx="270" cy="130" r="15" fill="#6B4423"/>
+                        
+                        <!-- Person - Face details -->
+                        <circle cx="235" cy="160" r="4" fill="#000"/>
+                        <circle cx="265" cy="160" r="4" fill="#000"/>
+                        <path d="M 235 175 Q 250 182 265 175" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        
+                        <!-- Person - Shirt collar -->
+                        <path d="M 230 220 L 220 240 L 230 240" fill="#E5E5E5"/>
+                        <path d="M 270 220 L 280 240 L 270 240" fill="#E5E5E5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Right Side - Form -->
+            <div class="auth-right">
+                <div class="auth-form-container">
+                    <h1 class="auth-title">Welcome to <span class="brand-name">RishiGO</span></h1>
+                    
+                    <!-- Toggle between Login and Signup -->
+                    <div id="signupForm" class="auth-form active">
+                        <div class="form-group-auth">
+                            <label>Full Name</label>
+                            <input type="text" id="signupName" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group-auth">
+                            <label>Email</label>
+                            <input type="email" id="signupEmail" placeholder="Enter your Email here" required>
+                        </div>
+
+                        <div class="form-group-auth">
+                            <label>Password</label>
+                            <input type="password" id="signupPassword" placeholder="Enter your Password" required>
+                        </div>
+
+                        <button type="button" class="btn-auth-primary" onclick="handleSignup()">Create Account</button>
+
+                        <p class="auth-switch">
+                            Already have an account? <a href="#" onclick="toggleAuthForm('login')">Log in</a>
+                        </p>
+
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <div class="social-auth-buttons">
+                            <button class="btn-social google" onclick="alert('Google Sign up - Coming soon!')">
+                                <svg width="20" height="20" viewBox="0 0 20 20">
+                                    <path fill="#4285F4" d="M19.6 10.23c0-.82-.1-1.42-.25-2.05H10v3.72h5.5c-.15.96-.74 2.31-2.04 3.22v2.45h3.16c1.89-1.73 2.98-4.3 2.98-7.34z"/>
+                                    <path fill="#34A853" d="M13.46 15.13c-.83.59-1.96 1-3.46 1-2.64 0-4.88-1.74-5.68-4.15H1.07v2.52C2.72 17.75 6.09 20 10 20c2.7 0 4.96-.89 6.62-2.42l-3.16-2.45z"/>
+                                    <path fill="#FBBC05" d="M3.99 10c0-.69.12-1.35.32-1.97V5.51H1.07A9.973 9.973 0 000 10c0 1.61.39 3.14 1.07 4.49l3.24-2.52c-.2-.62-.32-1.28-.32-1.97z"/>
+                                    <path fill="#EA4335" d="M10 3.88c1.88 0 3.13.81 3.85 1.48l2.84-2.76C14.96.99 12.7 0 10 0 6.09 0 2.72 2.25 1.07 5.51l3.24 2.52C5.12 5.62 7.36 3.88 10 3.88z"/>
+                                </svg>
+                                Sing up with Google
+                            </button>
+                            <button class="btn-social github" onclick="alert('GitHub Sign up - Coming soon!')">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Sing up with GitHub
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Login Form (Hidden by default) -->
+                    <div id="loginForm" class="auth-form" style="display: none;">
+                        <div class="form-group-auth">
+                            <label>Email</label>
+                            <input type="email" id="loginEmailInput" placeholder="Enter your Email here" required>
+                        </div>
+
+                        <div class="form-group-auth">
+                            <label>Password</label>
+                            <input type="password" id="loginPasswordInput" placeholder="Enter your Password" required>
+                        </div>
+
+                        <button type="button" class="btn-auth-primary" onclick="handleLogin()">Log In</button>
+
+                        <p class="auth-switch">
+                            Don't have an account? <a href="#" onclick="toggleAuthForm('signup')">Create Account</a>
+                        </p>
+
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <div class="social-auth-buttons">
+                            <button class="btn-social google" onclick="alert('Google Login - Coming soon!')">
+                                <svg width="20" height="20" viewBox="0 0 20 20">
+                                    <path fill="#4285F4" d="M19.6 10.23c0-.82-.1-1.42-.25-2.05H10v3.72h5.5c-.15.96-.74 2.31-2.04 3.22v2.45h3.16c1.89-1.73 2.98-4.3 2.98-7.34z"/>
+                                    <path fill="#34A853" d="M13.46 15.13c-.83.59-1.96 1-3.46 1-2.64 0-4.88-1.74-5.68-4.15H1.07v2.52C2.72 17.75 6.09 20 10 20c2.7 0 4.96-.89 6.62-2.42l-3.16-2.45z"/>
+                                    <path fill="#FBBC05" d="M3.99 10c0-.69.12-1.35.32-1.97V5.51H1.07A9.973 9.973 0 000 10c0 1.61.39 3.14 1.07 4.49l3.24-2.52c-.2-.62-.32-1.28-.32-1.97z"/>
+                                    <path fill="#EA4335" d="M10 3.88c1.88 0 3.13.81 3.85 1.48l2.84-2.76C14.96.99 12.7 0 10 0 6.09 0 2.72 2.25 1.07 5.51l3.24 2.52C5.12 5.62 7.36 3.88 10 3.88z"/>
+                                </svg>
+                                Sing up with Google
+                            </button>
+                            <button class="btn-social github" onclick="alert('GitHub Login - Coming soon!')">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"/>
+                                </svg>
+                                Sing up with GitHub
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo" id="logoText">RishiGO</div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search something here">
+            </div>
+            <div class="filter-icon">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+            <div class="header-right">
+                <div class="role-selector">
+                    <span>Role</span>
+                    <select id="roleSelect">
+                        <option>NST Student</option>
+                        <option>Program Manager</option>
+                        <option>Mentor</option>
+                        <option>Program Head</option>
+                    </select>
+                </div>
+                <div class="icon-btn"><i class="fas fa-heart"></i></div>
+                <div class="icon-btn notification"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+                <div class="icon-btn"><i class="fas fa-cog"></i></div>
+                <div class="profile-pic">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%236366f1'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3EK%3C/text%3E%3C/svg%3E" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="menu-section">
+                    <p class="menu-label">Main Menu</p>
+                    <nav class="menu">
+                        <a href="#" class="menu-item active" data-page="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#" class="menu-item" data-page="achievements">
+                            <i class="fas fa-trophy"></i>
+                            <span>Achievements</span>
+                        </a>
+                        <a href="#" class="menu-item" data-page="invoices">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoices</span>
+                        </a>
+                        <a href="#" class="menu-item" data-page="products">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                        <a href="#" class="menu-item" data-page="reimburse">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Reimburse</span>
+                        </a>
+                        <a href="#" class="menu-item" data-page="inbox">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                        </a>
+                        <a href="#" class="menu-item" data-page="people">
+                            <i class="fas fa-users"></i>
+                            <span>People & Teams</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="menu-section">
+                    <p class="menu-label">Preferences</p>
+                    <nav class="menu">
+                        <a href="#" class="menu-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                        <a href="#" class="menu-item">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help & Center</span>
+                        </a>
+                        <a href="#" class="menu-item">
+                            <i class="fas fa-moon"></i>
+                            <span>Dark Mode</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </a>
+                    </nav>
+                </div>
+                <div class="logout-section">
+                    <a href="#" class="menu-item" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Log Out</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page active">
+                    <!-- Check if admin role -->
+                    <div id="adminDashboard" style="display: none;">
+                        <!-- Top Stats Section -->
+                        <div class="admin-top-stats">
+                            <div class="balance-card">
+                                <h3>Total Balance</h3>
+                                <div class="balance-amount">1,20,000/-</div>
+                                <a href="#" class="view-all-link">All Accounts</a>
+                                
+                                <div class="account-card">
+                                    <div class="account-info">
+                                        <span class="account-label">Account Type</span>
+                                        <h4>Saving Account</h4>
+                                        <span class="account-number">**** **** **** 12345</span>
+                                    </div>
+                                    <div class="account-amount">
+                                        <span class="amount-value">1,20,000</span>
+                                        <div class="card-icon">
+                                            <svg width="40" height="30" viewBox="0 0 40 30">
+                                                <circle cx="15" cy="15" r="12" fill="#EB001B" opacity="0.8"/>
+                                                <circle cx="25" cy="15" r="12" fill="#F79E1B" opacity="0.8"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="account-nav">
+                                        <button class="nav-btn">Previous</button>
+                                        <div class="nav-dots">
+                                            <span class="dot active"></span>
+                                            <span class="dot"></span>
+                                            <span class="dot"></span>
+                                        </div>
+                                        <button class="nav-btn">Next</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fund-card">
+                                <h3>Student Fund</h3>
+                                <div class="fund-amount">
+                                    <span class="amount">80,000</span>
+                                    <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                </div>
+                                <span class="fund-date">May, 2023</span>
+                                
+                                <div class="fund-progress">
+                                    <div class="progress-circle">
+                                        <svg viewBox="0 0 120 120">
+                                            <circle cx="60" cy="60" r="50" fill="none" stroke="#f0f0f0" stroke-width="10"/>
+                                            <circle cx="60" cy="60" r="50" fill="none" stroke="#ef4444" stroke-width="10" 
+                                                    stroke-dasharray="314" stroke-dashoffset="94" transform="rotate(-90 60 60)"/>
+                                        </svg>
+                                        <div class="progress-text">
+                                            <div class="progress-icon">💰</div>
+                                        </div>
+                                    </div>
+                                    <div class="fund-details">
+                                        <div class="fund-item">
+                                            <span class="fund-label">💰 Spend</span>
+                                            <span class="fund-value">52,500</span>
+                                        </div>
+                                        <div class="fund-item">
+                                            <span class="fund-label">🎯 Reachable Target</span>
+                                            <span class="fund-value">60,000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="request-card-widget">
+                                <div class="widget-header">
+                                    <h3>Reimburse Request</h3>
+                                    <a href="#" class="view-all-link">View All <i class="fas fa-chevron-right"></i></a>
+                                </div>
+                                <div class="request-preview">
+                                    <div class="request-date">
+                                        <span class="month">May</span>
+                                        <span class="day">15</span>
+                                    </div>
+                                    <div class="request-info">
+                                        <h4>Mumbai Hacks</h4>
+                                        <p>Last Change - 14, Jan, 2026</p>
+                                    </div>
+                                    <div class="request-amount-display">28,000/-</div>
+                                </div>
+                                <button class="btn-details">Details</button>
+                                <div class="request-actions-inline">
+                                    <button class="btn-reject-inline"><i class="fas fa-times"></i> Reject</button>
+                                    <button class="btn-accept-inline"><i class="fas fa-check"></i> Accept</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Cards Section -->
+                        <div class="category-cards">
+                            <div class="category-card green-card">
+                                <div class="category-icon green-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="category-content">
+                                    <h3>Event Attendance</h3>
+                                    <span class="category-badge auto-approved">AUTO-APPROVED</span>
+                                    <p class="category-desc">Entry fees for events</p>
+                                    <div class="category-details">
+                                        <p class="detail-item"><i class="fas fa-check"></i> Always Free</p>
+                                        <p class="detail-item">No receipt needed</p>
+                                        <p class="detail-item">Instant approval</p>
+                                    </div>
+                                    <p class="category-stat">147 approved this month</p>
+                                </div>
+                            </div>
+
+                            <div class="category-card blue-card">
+                                <div class="category-icon blue-icon">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div class="category-content">
+                                    <h3>Travel & Transport</h3>
+                                    <span class="category-badge enabled">ENABLED</span>
+                                    <p class="category-desc">Cab, train, bus fares</p>
+                                    <div class="category-details">
+                                        <p class="detail-item"><i class="fas fa-rupee-sign"></i> Up to ₹2,000 / event</p>
+                                        <p class="detail-item">Receipt required</p>
+                                        <p class="detail-item">Manager approval</p>
+                                    </div>
+                                    <p class="category-stat">89 approved this month</p>
+                                </div>
+                            </div>
+
+                            <div class="category-card yellow-card">
+                                <div class="category-icon yellow-icon">
+                                    <i class="fas fa-pizza-slice"></i>
+                                </div>
+                                <div class="category-content">
+                                    <h3>Food & Meals</h3>
+                                    <span class="category-badge enabled">ENABLED</span>
+                                    <p class="category-desc">Event meals coverage</p>
+                                    <div class="category-details">
+                                        <p class="detail-item"><i class="fas fa-rupee-sign"></i> Up to ₹1,000 / day</p>
+                                        <p class="detail-item">Bill required</p>
+                                        <p class="detail-item">Manager approval</p>
+                                    </div>
+                                    <p class="category-stat">52 approved this month</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Dashboard (existing) -->
+                    <div id="studentDashboard">
+                    <div class="hero-banner">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='300'%3E%3Crect width='1200' height='300' fill='%234a5568'/%3E%3Ctext x='600' y='150' text-anchor='middle' fill='white' font-size='24' font-family='Arial'%3EUniversity Building%3C/text%3E%3C/svg%3E" alt="University Building">
+                        <div class="hero-overlay">
+                            <div class="hero-logo">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23ff6b6b' rx='8'/%3E%3Ctext x='40' y='52' text-anchor='middle' fill='white' font-size='32' font-family='Arial' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E" alt="Logo">
+                            </div>
+                            <div class="hero-actions">
+                                <button class="btn-primary" id="addEventBtn">
+                                    <i class="fas fa-plus"></i> Add Event +
+                                </button>
+                                <button class="btn-secondary" id="reimburseBtn">
+                                    <i class="fas fa-money-bill-wave"></i> Reimburse
+                                </button>
+                            </div>
+                            <div class="stats-circles">
+                                <div class="stat-circle green">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" />
+                                        <circle cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 47;" />
+                                    </svg>
+                                    <div class="stat-text">
+                                        <span class="stat-value">84%</span>
+                                        <span class="stat-label">Completed</span>
+                                    </div>
+                                </div>
+                                <div class="stat-circle blue">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" />
+                                        <circle cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 141;" />
+                                    </svg>
+                                    <div class="stat-text">
+                                        <span class="stat-value">46%</span>
+                                        <span class="stat-label">In Progress</span>
+                                    </div>
+                                </div>
+                                <div class="stat-circle gray">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" />
+                                        <circle cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 232;" />
+                                    </svg>
+                                    <div class="stat-text">
+                                        <span class="stat-value">18%</span>
+                                        <span class="stat-label">Not Started</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="page-title">Event Dashboard</h2>
+                    
+                    <div class="event-cards">
+                        <div class="event-card pending">
+                            <div class="card-header">
+                                <i class="fas fa-clock"></i>
+                                <span>Pending Event</span>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-status"><i class="fas fa-circle"></i></div>
+                                <div class="event-details">
+                                    <h3>Mumbai Hack's</h3>
+                                    <p>Mumbai-Hacks is a large-scale annual technology hackathon organized by a leading university</p>
+                                    <div class="event-meta">
+                                        <span class="status-badge pending">Status: Pending by Tanmay Sir</span>
+                                        <span class="date-badge"><i class="fas fa-calendar"></i> Requested by Thr 20-Jan-25</span>
+                                    </div>
+                                </div>
+                                <div class="event-logo">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a1a1a' rx='8'/%3E%3Ctext x='40' y='35' text-anchor='middle' fill='white' font-size='10' font-family='Arial'%3EMUMBAI%3C/text%3E%3Ctext x='40' y='50' text-anchor='middle' fill='white' font-size='10' font-family='Arial'%3EHACKS%3C/text%3E%3C/svg%3E" alt="Mumbai Hacks">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-card approved">
+                            <div class="card-header">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Approved Event</span>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-status verified"><i class="fas fa-check-circle"></i></div>
+                                <div class="event-details">
+                                    <h3>ICPC Regionals 2026</h3>
+                                    <p>ICPC is a prestigious competitive programming contests held globally, where students solve complex algorithmic problems</p>
+                                    <div class="event-meta">
+                                        <span class="status-badge approved">Status: Reimbursed</span>
+                                        <span class="date-badge"><i class="fas fa-calendar"></i> Date by Thr 15-Jan-25</span>
+                                    </div>
+                                </div>
+                                <div class="event-logo">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%234285f4' rx='8'/%3E%3Ctext x='40' y='48' text-anchor='middle' fill='white' font-size='16' font-family='Arial' font-weight='bold'%3EICPC%3C/text%3E%3C/svg%3E" alt="ICPC">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-card rejected">
+                            <div class="card-header">
+                                <i class="fas fa-times-circle"></i>
+                                <span>Rejected</span>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-status rejected"><i class="fas fa-times-circle"></i></div>
+                                <div class="event-details">
+                                    <h3>InterClan Hackathon</h3>
+                                    <p>Rishihood Clan Organized Overnight Hackathon on Figma</p>
+                                    <div class="event-meta">
+                                        <span class="status-badge rejected">Status: Rejected by Mentor</span>
+                                        <span class="date-badge"><i class="fas fa-calendar"></i> Expected by Thr 26-Jan-25</span>
+                                    </div>
+                                </div>
+                                <div class="event-logo">
+                                    <div class="placeholder-logo"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-card pending">
+                            <div class="event-item">
+                                <div class="event-status"><i class="fas fa-circle"></i></div>
+                                <div class="event-details">
+                                    <h3>SIH Hackathon</h3>
+                                    <p>Smart India Hackathon [SIH] is India's largest innovation event, challenging student teams</p>
+                                    <div class="event-meta">
+                                        <span class="status-badge pending">Status: Attendance Pending</span>
+                                        <span class="date-badge"><i class="fas fa-calendar"></i> Requested by Thr 20-Jan-25</span>
+                                    </div>
+                                </div>
+                                <div class="event-logo">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23ff9800' rx='8'/%3E%3Ctext x='40' y='48' text-anchor='middle' fill='white' font-size='16' font-family='Arial' font-weight='bold'%3ESIH%3C/text%3E%3C/svg%3E" alt="SIH">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Track Event Page -->
+                <div id="trackEventPage" class="page">
+                    <div class="breadcrumb">
+                        <a href="#" class="breadcrumb-link">Home</a>
+                        <span>/</span>
+                        <a href="#" class="breadcrumb-link">Track Event</a>
+                        <span>/</span>
+                        <span>Mumbai Hacks</span>
+                    </div>
+
+                    <div class="track-header">
+                        <h1>Mumbai Hacks 2026</h1>
+                        <div class="track-actions">
+                            <button class="btn-outline">
+                                <i class="fas fa-paper-plane"></i> Request
+                            </button>
+                            <button class="btn-danger">Withdraw</button>
+                        </div>
+                    </div>
+
+                    <div class="track-info">
+                        <div class="info-item">
+                            <span class="info-label">Requested</span>
+                            <span class="info-value">Jan 11, 2026</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Estimated delivery:</span>
+                            <span class="info-value green">Jan 16, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Applied</div>
+                                <div class="timeline-date">11 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Mentor</div>
+                                <div class="timeline-date">11 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Lead Office</div>
+                                <div class="timeline-date">12 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Class Att.</div>
+                                <div class="timeline-date">12 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Fund Allot</div>
+                                <div class="timeline-date">14 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Approved</div>
+                                <div class="timeline-date">15 Jan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-list">
+                        <div class="status-item completed">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="status-content">
+                                <h3>Applied for Reimburse</h3>
+                                <p>Applied For Attendance + Contest + Travel</p>
+                            </div>
+                            <div class="status-user">
+                                <span class="user-name">Narendra Singh</span>
+                                <span class="user-role">Student</span>
+                            </div>
+                        </div>
+                        <div class="status-item completed">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="status-content">
+                                <h3>Approved By Program Manager</h3>
+                                <p>Applied For Attendance + Contest + Travel</p>
+                            </div>
+                            <div class="status-user">
+                                <span class="user-name">Gauraksh Garg Sir NST</span>
+                                <span class="user-role">Program Manager</span>
+                            </div>
+                        </div>
+                        <div class="status-item completed">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="status-content">
+                                <h3>Partial Approve By Program Manager</h3>
+                                <p class="approved-text">Approved (Attendance + Contest)</p>
+                                <p class="rejected-text">Rejected ( Travel )</p>
+                            </div>
+                            <div class="status-user">
+                                <span class="user-name">Tanmay Sir</span>
+                                <span class="user-role">Program Head</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <i class="fas fa-circle"></i>
+                            <div class="status-content">
+                                <h3>Mailed Received by Student Mentor</h3>
+                            </div>
+                            <div class="status-user">
+                                <span class="user-name">Akshita mam</span>
+                                <span class="user-role">Student Mentor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoices Page (Student Reimbursement Tracking) -->
+                <div id="invoicesPage" class="page" style="background: white; min-height: 100vh;">
+                    <h1 style="color: black; font-size: 24px; margin-bottom: 20px;">Mumbai Hacks 2026 - Reimbursement Tracking</h1>
+                    
+                    <div class="breadcrumb">
+                        <a href="#" class="breadcrumb-link">Home</a>
+                        <span>/</span>
+                        <a href="#" class="breadcrumb-link">Track Event</a>
+                        <span>/</span>
+                        <span>Mumbai Hacks</span>
+                    </div>
+
+                    <div class="track-header">
+                        <h1>Mumbai Hacks 2026</h1>
+                        <div class="track-actions">
+                            <button class="btn-outline">
+                                <i class="fas fa-paper-plane"></i> Request
+                            </button>
+                            <button class="btn-danger">Withdraw</button>
+                        </div>
+                    </div>
+
+                    <div class="track-info">
+                        <div class="info-item">
+                            <span class="info-label">Requested</span>
+                            <span class="info-value">Jan 11, 2026</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label green"><i class="fas fa-shipping-fast"></i> Estimated delivery:</span>
+                            <span class="info-value green">Jan 16, 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-dot green"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Applied</div>
+                                <div class="timeline-date">11 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-dot green"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Mentor</div>
+                                <div class="timeline-date">11 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-dot green"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Lead Office</div>
+                                <div class="timeline-date">12 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-dot yellow"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Class Att.</div>
+                                <div class="timeline-date">12 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Fund Allot</div>
+                                <div class="timeline-date">14 Jan</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-label">Approved</div>
+                                <div class="timeline-date">15 Jan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-list-detailed">
+                        <div class="status-item-detailed completed">
+                            <i class="fas fa-check-circle green-icon"></i>
+                            <div class="status-content-detailed">
+                                <h3>Applied for Reimburse</h3>
+                                <p class="green-text">Applied For Attendance + Contest + Travel</p>
+                                <p class="status-time"><i class="fas fa-clock"></i> Jan 11, 2026 at 10:30 AM</p>
+                            </div>
+                            <div class="status-avatar-detailed blue">NS</div>
+                            <div class="status-user-detailed">
+                                <span class="user-name">Narendra Singh</span>
+                                <span class="user-role">Student</span>
+                            </div>
+                        </div>
+
+                        <div class="status-item-detailed completed">
+                            <i class="fas fa-check-circle green-icon"></i>
+                            <div class="status-content-detailed">
+                                <h3>Approved By Program Manager</h3>
+                                <p class="green-text">Applied For Attendance + Contest + Travel</p>
+                                <p class="status-time"><i class="fas fa-clock"></i> Jan 11, 2026 at 12:15 PM</p>
+                            </div>
+                            <div class="status-avatar-detailed purple">GG</div>
+                            <div class="status-user-detailed">
+                                <span class="user-name">Gauraksh Garg Sir NST</span>
+                                <span class="user-role">Program Manager</span>
+                            </div>
+                        </div>
+
+                        <div class="status-item-detailed completed">
+                            <i class="fas fa-check-circle green-icon"></i>
+                            <div class="status-content-detailed">
+                                <h3>Partial Approve By Program Manager</h3>
+                                <p class="green-text">Approved (Attendance + Contest)</p>
+                                <p class="red-text">Rejected ( Travel )</p>
+                                <p class="status-time"><i class="fas fa-clock"></i> Jan 12, 2026 at 1:45 AM</p>
+                            </div>
+                            <div class="status-avatar-detailed orange">TS</div>
+                            <div class="status-user-detailed">
+                                <span class="user-name">Tanmay Sir</span>
+                                <span class="user-role">Program Head</span>
+                            </div>
+                        </div>
+
+                        <div class="status-item-detailed in-progress">
+                            <i class="fas fa-circle yellow-icon"></i>
+                            <div class="status-content-detailed highlight-box">
+                                <h3>IN PROGRESS</h3>
+                                <h4>Mailed Received by Student Mentor</h4>
+                                <p class="highlight-text">Waiting For Attendance and Contest Confirmation</p>
+                                <p class="status-time"><i class="fas fa-clock"></i> Expected: Jan 12, 2026 by 5:00 PM</p>
+                            </div>
+                            <div class="status-avatar-detailed pink">AM</div>
+                            <div class="status-user-detailed">
+                                <span class="user-name">Akshita mam</span>
+                                <span class="user-role">Student Mentor</span>
+                            </div>
+                        </div>
+
+                        <div class="status-item-detailed pending">
+                            <i class="fas fa-circle gray-icon"></i>
+                            <div class="status-content-detailed">
+                                <h3>Attendance By Faculty</h3>
+                                <p class="gray-text">Waiting for Submission</p>
+                                <p class="status-time"><i class="fas fa-clock"></i> Pending...</p>
+                            </div>
+                            <div class="status-avatar-detailed gray">BS</div>
+                            <div class="status-user-detailed">
+                                <span class="user-name">Bipul Sir</span>
+                                <span class="user-role">Gen AI Head Faculty</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment and Tickets Section -->
+                    <div class="payment-tickets-section">
+                        <div class="payment-card-section">
+                            <h3>Payment</h3>
+                            <div class="payment-methods">
+                                <span class="payment-label">Visa **88</span>
+                                <span class="payment-badge-visa">VISA</span>
+                            </div>
+                        </div>
+                        <div class="tickets-card-section">
+                            <h3>Tickets</h3>
+                            <div class="ticket-item-box">
+                                <button class="ticket-collapse">-</button>
+                                <div class="ticket-icon-box">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="ticket-details-box">
+                                    <strong>IRCTC DELHI TO MUMBAI</strong>
+                                    <p>Details</p>
+                                </div>
+                                <div class="ticket-quantity-box">
+                                    <button class="qty-btn-minus">-</button>
+                                    <span class="qty-value-display">4</span>
+                                    <button class="qty-btn-plus">+</button>
+                                </div>
+                                <div class="ticket-price-box">12340/-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Reimbursement Form -->
+                <div id="reimbursementForm" class="page">
+                    <div class="form-header">
+                        <h2>Add Reimbursement <span class="form-badge"><i class="fas fa-money-bill-wave"></i> Reimburse</span></h2>
+                        <div class="step-indicator">Step 1 of 4</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 25%"></div>
+                    </div>
+
+                    <form id="reimbursementFormElement" class="multi-step-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="Your First Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Select School</label>
+                                <select>
+                                    <option>Newton School of Technology ( NST - RU )</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Event Name</label>
+                                <input type="text" placeholder="Event Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Team Name</label>
+                                <input type="text" placeholder="Your Team Name">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="Your Email Address">
+                            </div>
+                            <div class="form-group">
+                                <label>College Enrolment</label>
+                                <input type="text" placeholder="240101292">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group phone-group">
+                                <label>Phone Number</label>
+                                <div class="phone-input">
+                                    <select class="country-code">
+                                        <option>🇮🇳 +91</option>
+                                    </select>
+                                    <input type="tel" placeholder="8023456789">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Location</label>
+                                <div class="location-input">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" value="Mumbai" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Event Level ( National / State / Regional )</label>
+                                <select>
+                                    <option>International</option>
+                                    <option>National</option>
+                                    <option>State</option>
+                                    <option>Regional</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Team Size</label>
+                                <div class="number-input">
+                                    <button type="button" class="minus">-</button>
+                                    <input type="number" value="0" min="0">
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Have You Missing Any Contest/ AI Mock Interview</label>
+                            <select>
+                                <option>DSA Mock Interview</option>
+                                <option>AI Mock Interview</option>
+                                <option>Contest</option>
+                                <option>None</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Event Starting Data</label>
+                                <div class="date-input">
+                                    <input type="text" id="startDate" placeholder="17/09/2020" readonly>
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                            </div>
+                            <div class="form-group calendar-container">
+                                <div id="calendar1" class="calendar"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Event Ending Data</label>
+                                <div class="date-input">
+                                    <input type="text" id="endDate" placeholder="17/10/2020" readonly>
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <small class="form-hint">Papa Ki permission lenge! If More than 2 Days...</small>
+                            </div>
+                            <div class="form-group calendar-container">
+                                <div id="calendar2" class="calendar"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Documents</label>
+                            <div class="upload-area">
+                                <i class="fas fa-image"></i>
+                                <p>Drag&Drop files here<br>or</p>
+                                <button type="button" class="btn-browse">Browse</button>
+                                <input type="file" id="fileUpload" multiple hidden>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Team Member 01</label>
+                                <input type="text" placeholder="Your First Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Team Member 01 Email</label>
+                                <input type="email" placeholder="divya.bhatt@nst.rishihood.edu.in">
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-add-member">
+                            <i class="fas fa-plus"></i> Add Team Member +1
+                        </button>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Need Attendance Support</label>
+                                <input type="text" placeholder="Yes">
+                            </div>
+                            <div class="form-group">
+                                <label>Need Accommodation Support</label>
+                                <input type="text" placeholder="Yes">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Need Food Support</label>
+                                <input type="text" placeholder="Yes">
+                            </div>
+                            <div class="form-group">
+                                <label>Expected Total Amount</label>
+                                <input type="text" placeholder="24000/-">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>List Down Things You Want to Cover</label>
+                            <textarea placeholder="1." rows="4"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel">Cancel</button>
+                            <button type="submit" class="btn-continue">Continue</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Request Review Detail Page (For Program Manager/Mentor) -->
+                <div id="requestReviewPage" class="page">
+                    <div class="review-back">
+                        <button onclick="navigateToPage('dashboard')" class="btn-back">
+                            <i class="fas fa-arrow-left"></i> Back to Mumbai Hacks
+                        </button>
+                    </div>
+
+                    <div class="review-header-section">
+                        <div class="applicant-info">
+                            <div class="applicant-avatar blue">RK</div>
+                            <div class="applicant-details">
+                                <h2>Rahul Kumar</h2>
+                                <p><i class="fas fa-envelope"></i> rahul.kumar@nst.rishihood.edu.in</p>
+                                <p><i class="fas fa-id-card"></i> NST-RU-2024 • 240101234 • Team: Hackathon Warriors</p>
+                                <p><i class="fas fa-calendar"></i> Completed: Several Appl | Year: 3rd</p>
+                            </div>
+                        </div>
+                        <div class="review-status-badge">
+                            <span class="status-pill in-review">IN REVIEW</span>
+                        </div>
+                    </div>
+
+                    <div class="review-content-grid">
+                        <!-- Left Column -->
+                        <div class="review-left-column">
+                            <div class="review-card">
+                                <h3>Application Details</h3>
+                                <div class="detail-section">
+                                    <p class="detail-label">EVENT INFORMATION</p>
+                                    <h4>Mumbai Hacks 2026</h4>
+                                    <p class="detail-meta"><i class="fas fa-map-marker-alt"></i> Jan 15-17, 2026 | IT Mumbai</p>
+                                    <p class="detail-meta"><i class="fas fa-globe"></i> National Level Hackathon</p>
+                                </div>
+                            </div>
+
+                            <div class="review-card">
+                                <h3>Requested Items</h3>
+                                
+                                <div class="requested-item approved-item">
+                                    <div class="item-icon green"><i class="fas fa-check-circle"></i></div>
+                                    <div class="item-details">
+                                        <h4>Event Attendance</h4>
+                                        <p class="item-status">Approved</p>
+                                        <p class="item-note">Attendance certificate (3 days)</p>
+                                    </div>
+                                    <div class="item-amount">
+                                        <span class="amount-label">Amount</span>
+                                        <span class="amount-value green">FREE</span>
+                                    </div>
+                                </div>
+
+                                <div class="requested-item pending-item">
+                                    <div class="item-icon blue"><i class="fas fa-car"></i></div>
+                                    <div class="item-details">
+                                        <h4>Travel Expenses</h4>
+                                        <p class="item-status">Pending</p>
+                                        <p class="item-note">Cab rental (Ghaziabad-Delhi to Mumbai)</p>
+                                    </div>
+                                    <div class="item-amount">
+                                        <span class="amount-label">Amount</span>
+                                        <span class="amount-value">₹1,250</span>
+                                    </div>
+                                </div>
+
+                                <div class="requested-item pending-item">
+                                    <div class="item-icon orange"><i class="fas fa-utensils"></i></div>
+                                    <div class="item-details">
+                                        <h4>Food Expenses</h4>
+                                        <p class="item-status">Pending</p>
+                                        <p class="item-note">3 meal bills uploaded (Day 1 & 2)</p>
+                                    </div>
+                                    <div class="item-amount">
+                                        <span class="amount-label">Amount</span>
+                                        <span class="amount-value">₹850</span>
+                                    </div>
+                                </div>
+
+                                <div class="requested-item rejected-item">
+                                    <div class="item-icon red"><i class="fas fa-times-circle"></i></div>
+                                    <div class="item-details">
+                                        <h4>Accommodation</h4>
+                                        <p class="item-status">Rejected</p>
+                                        <p class="item-note">Not covered by policy</p>
+                                    </div>
+                                    <div class="item-amount">
+                                        <span class="amount-label">Amount</span>
+                                        <span class="amount-value red">₹2,500</span>
+                                    </div>
+                                </div>
+
+                                <div class="approved-items-summary">
+                                    <p><strong>Approved Items</strong></p>
+                                    <p>Attendance (Free) + Travel (₹1,250) + Food (₹850)</p>
+                                    <div class="total-approved">
+                                        <span>Total Approved Amount</span>
+                                        <strong class="green">₹2,100</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="review-card">
+                                <h3>Uploaded Documents</h3>
+                                <div class="document-list">
+                                    <div class="document-item">
+                                        <div class="doc-icon pdf"><i class="fas fa-file-pdf"></i></div>
+                                        <div class="doc-info">
+                                            <p class="doc-name">Cab_Receipt.pdf</p>
+                                            <p class="doc-size">2.3 MB</p>
+                                        </div>
+                                        <button class="doc-download"><i class="fas fa-download"></i></button>
+                                    </div>
+                                    <div class="document-item">
+                                        <div class="doc-icon pdf"><i class="fas fa-file-pdf"></i></div>
+                                        <div class="doc-info">
+                                            <p class="doc-name">Food_Bills.pdf</p>
+                                            <p class="doc-size">1.8 MB</p>
+                                        </div>
+                                        <button class="doc-download"><i class="fas fa-download"></i></button>
+                                    </div>
+                                    <div class="document-item">
+                                        <div class="doc-icon image"><i class="fas fa-image"></i></div>
+                                        <div class="doc-info">
+                                            <p class="doc-name">Event_Badge.jpg</p>
+                                            <p class="doc-size">1.2 MB</p>
+                                        </div>
+                                        <button class="doc-download"><i class="fas fa-download"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="review-card">
+                                <h3>Comments & Notes</h3>
+                                <textarea class="comment-box" placeholder="Add a comment or note..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="review-right-column">
+                            <div class="review-card">
+                                <h3>Review Timeline</h3>
+                                <div class="review-timeline">
+                                    <div class="timeline-step completed">
+                                        <div class="step-icon"><i class="fas fa-check"></i></div>
+                                        <div class="step-content">
+                                            <p class="step-title">Submitted</p>
+                                            <p class="step-date">By: Rahul Kumar</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-step completed">
+                                        <div class="step-icon"><i class="fas fa-check"></i></div>
+                                        <div class="step-content">
+                                            <p class="step-title">Mentor Approved</p>
+                                            <p class="step-date">By: Akshita Mam</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-step active">
+                                        <div class="step-icon"><i class="fas fa-clock"></i></div>
+                                        <div class="step-content">
+                                            <p class="step-title">Program Head Review</p>
+                                            <p class="step-date">In Progress</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-step">
+                                        <div class="step-icon"><i class="fas fa-circle"></i></div>
+                                        <div class="step-content">
+                                            <p class="step-title">Faculty Notification</p>
+                                            <p class="step-date">Waiting approval</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-step">
+                                        <div class="step-icon"><i class="fas fa-circle"></i></div>
+                                        <div class="step-content">
+                                            <p class="step-title">Fund Allocation</p>
+                                            <p class="step-date">Awaiting previous steps</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-step">
+                                        <div class="step-icon"><i class="fas fa-circle"></i></div>
+                                        <div class="step-content">
+                                            <p class="step-title">Final Approval</p>
+                                            <p class="step-date">Awaiting previous steps</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="review-card">
+                                <h3>Quick Actions</h3>
+                                <div class="quick-actions-grid">
+                                    <button class="action-btn approve-btn" onclick="approveApplication()">
+                                        <i class="fas fa-check-circle"></i>
+                                        Approve Application
+                                    </button>
+                                    <button class="action-btn reject-btn" onclick="rejectApplication()">
+                                        <i class="fas fa-times-circle"></i>
+                                        Reject Application
+                                    </button>
+                                    <button class="action-btn secondary-btn">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Request Info
+                                    </button>
+                                    <button class="action-btn secondary-btn">
+                                        <i class="fas fa-envelope"></i>
+                                        Email Student
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="review-card">
+                                <h3><i class="fas fa-history"></i> Student History</h3>
+                                <div class="history-list">
+                                    <p class="history-item"><strong>Total Applications:</strong> 12</p>
+                                    <p class="history-item"><strong>Approved:</strong> 10 | Pending: 1 | Rejected: 1</p>
+                                    <p class="history-item"><strong>Total Reimbursed:</strong> ₹45,230</p>
+                                </div>
+                                <button class="btn-link">View Full History</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
